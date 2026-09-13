@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Web Design Agency</title>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Feather Icons -->
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <style>
+        /* --- DESIGN SYSTEM (CSS VARIABLES) --- */
+        :root {
+            /* Base Colors (Dark Mode Default) */
+            --bg-body: #0d0d0d;
+            --bg-card: rgba(0, 0, 0, 0.3);
+            --text-main: #ffffff; 
+            --text-muted: #9ca3af;
+            
+            /* Accents */
+            --accent-blue: #2563eb; 
+            --accent-blue-hover: #1d4ed8;
+            --border-light: rgba(255, 255, 255, 0.1);
+            
+            /* Dynamic Section Backgrounds */
+            --nav-bg: rgba(13, 13, 13, 0.9);
+            --trust-bg: rgba(0, 0, 0, 0.2);
+            --footer-bg: #080808;
+            --input-bg: rgba(255, 255, 255, 0.05);
+            --project-img-bg: #1a1a1a;
+            
+            /* Border Radius */
+            --radius-lg: 0.5rem; 
+            
+            /* Typography & Spacing */
+            --font-main: 'Inter', sans-serif;
+            --container-w: 1200px;
+        }
+
+        /* --- LIGHT THEME OVERRIDES --- */
+        [data-theme="light"] {
+            --bg-body: #ffffff;
+            --bg-card: rgba(255, 255, 255, 0.8);
+            --text-main: #0f172a; 
+            --text-muted: #475569;
+            --border-light: rgba(0, 0, 0, 0.1);
+            
+            --nav-bg: rgba(255, 255, 255, 0.9);
+            --trust-bg: rgba(0, 0, 0, 0.03);
+            --footer-bg: #f8fafc;
+            --input-bg: rgba(0, 0, 0, 0.03);
+            --project-img-bg: #e2e8f0;
+        }
+
+        /* --- RESET & GLOBAL --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: var(--container-w);
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-padding { padding: 6rem 0; }
+        .text-center { text-align: center; }
+
+        /* Typography */
+        h1, h2, h3, h4 { line-height: 1.2; font-weight: 700; transition: color 0.4s ease; }
+        h1 { font-size: clamp(2.5rem, 5vw, 4rem); letter-spacing: -1px; margin-bottom: 1.5rem; }
+        h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem; }
+        .subtitle { font-size: 1.125rem; color: var(--text-muted); margin-bottom: 3rem; max-width: 600px; margin-left: auto; margin-right: auto; }
+
+        .text-highlight { color: var(--accent-blue); }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: var(--radius-lg);
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-blue);
+            color: #ffffff; /* Always white text on primary button */
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-blue-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background-color: rgba(128, 128, 128, 0.1);
+        }
+
+        /* --- CARDS --- */
+        .card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            transition: transform 0.3s ease, border-color 0.3s ease, background-color 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: var(--accent-blue);
+            transform: translateY(-5px);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: padding 0.3s ease, background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-size: 1.25rem; font-weight: 700; letter-spacing: -0.5px; }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a { font-size: 0.875rem; color: var(--text-muted); font-weight: 500; transition: color 0.2s; }
+        .nav-links a:hover { color: var(--text-main); }
+
+        /* Nav Actions */
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .theme-toggle {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: var(--text-main);
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(128, 128, 128, 0.1);
+            color: var(--accent-blue);
+            border-color: var(--accent-blue);
+        }
+
+        .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-main); cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: 10rem;
+            padding-bottom: 6rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 90%;
+        }
+
+        .hero-buttons { display: flex; gap: 1rem; }
+
+        .hero-visual {
+            position: relative;
+            height: 400px;
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: background-color 0.4s ease;
+        }
+
+        .hero-visual::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: var(--accent-blue);
+            filter: blur(100px);
+            opacity: 0.2;
+        }
+
+        /* --- TRUST SECTION --- */
+        .trust-section {
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 3rem 0;
+            text-align: center;
+            background-color: var(--trust-bg);
+            transition: background-color 0.4s ease, border-color 0.4s ease;
+        }
+
+        .trust-section p { font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-bottom: 2rem; }
+
+        .trust-categories {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            font-size: 1.125rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+        
+        .badge {
+            display: inline-block;
+            margin-top: 1.5rem;
+            padding: 0.25rem 1rem;
+            background-color: rgba(37, 99, 235, 0.1);
+            color: var(--accent-blue);
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* --- GRID SECTIONS --- */
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Services */
+        .service-icon { color: var(--accent-blue); margin-bottom: 1.5rem; }
+        .card h3 { margin-bottom: 0.75rem; font-size: 1.25rem; }
+        .card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+        .learn-more { color: var(--accent-blue); font-size: 0.875rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem; }
+
+        /* Portfolio */
+        .portfolio-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem; }
+        .portfolio-header h2 { margin-bottom: 0.5rem; }
+        .portfolio-header .subtitle { margin-bottom: 0; text-align: left; margin-left: 0; }
+        
+        .project-card { cursor: pointer; }
+        .project-img {
+            width: 100%;
+            height: 240px;
+            background-color: var(--project-img-bg);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            transition: background-color 0.4s ease;
+        }
+        .project-img::after {
+            content: 'View Project →';
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.7);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 500;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .project-card:hover .project-img::after { opacity: 1; }
+        .project-meta { font-size: 0.75rem; color: var(--accent-blue); font-weight: 600; margin-bottom: 0.5rem; }
+        .project-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .project-desc { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* --- PROCESS SECTION --- */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            position: relative;
+        }
+        .process-grid::before {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--border-light);
+            z-index: 0;
+        }
+        .process-step { position: relative; z-index: 1; text-align: center; }
+        .step-num {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-body);
+            border: 1px solid var(--border-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            color: var(--accent-blue);
+            font-weight: 700;
+            transition: background-color 0.4s ease;
+        }
+        .process-step h3 { font-size: 1.125rem; margin-bottom: 0.5rem; }
+        .process-step p { color: var(--text-muted); font-size: 0.875rem; }
+
+        /* --- PRICING --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+        .pricing-card { position: relative; }
+        .pricing-card.popular {
+            border-color: var(--accent-blue);
+            transform: scale(1.05);
+            background: rgba(37, 99, 235, 0.03);
+        }
+        .pricing-card.popular:hover { transform: scale(1.05) translateY(-5px); }
+        .popular-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--accent-blue);
+            color: white;
+            font-size: 0.75rem;
+            padding: 0.25rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .price { font-size: 2rem; font-weight: 700; margin: 1rem 0 0.5rem; }
+        .price span { font-size: 1rem; color: var(--text-muted); font-weight: 400; }
+        .pricing-card ul { margin: 2rem 0; border-top: 1px solid var(--border-light); padding-top: 1.5rem; }
+        .pricing-card li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem; font-size: 0.9rem; color: var(--text-muted); }
+        .pricing-card li i { color: var(--accent-blue); }
+        .pricing-card .btn { width: 100%; }
+
+        /* --- FAQ SECTION --- */
+        .faq-container { max-width: 800px; margin: 0 auto; }
+        .faq-item {
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            margin-bottom: 1rem;
+            background: var(--bg-card);
+            overflow: hidden;
+            transition: background-color 0.4s ease;
+        }
+        .faq-question {
+            padding: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .faq-item.active .faq-answer { padding-bottom: 1.5rem; max-height: 200px; }
+        .faq-item.active .faq-icon { transform: rotate(180deg); }
+        .faq-icon { transition: transform 0.3s ease; color: var(--text-muted); }
+
+        /* --- CONTACT SECTION --- */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        .contact-info { margin-top: 2rem; }
+        .contact-info-item { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; color: var(--text-muted); }
+        .contact-info-item i { color: var(--accent-blue); }
+        
+        .contact-form {
+            background: var(--bg-card);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem;
+            transition: background-color 0.4s ease;
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.5rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        label { font-size: 0.875rem; font-weight: 500; color: var(--text-muted); }
+        input, select, textarea {
+            width: 100%;
+            background: var(--input-bg);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            padding: 0.75rem 1rem;
+            color: var(--text-main);
+            font-family: inherit;
+            transition: border-color 0.3s, background-color 0.4s ease;
+        }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-blue); }
+        .contact-form .btn { width: 100%; }
+        
+        /* --- FINAL CTA SECTION --- */
+        .final-cta { text-align: center; background: radial-gradient(circle at center, rgba(37,99,235,0.15) 0%, var(--bg-body) 70%); }
+        
+        /* --- FOOTER --- */
+        footer { border-top: 1px solid var(--border-light); padding: 4rem 0 2rem; background: var(--footer-bg); transition: background-color 0.4s ease; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4rem; margin-bottom: 4rem; }
+        .footer-desc { color: var(--text-muted); margin-top: 1rem; font-size: 0.9rem; max-width: 300px; }
+        .footer-links h4 { margin-bottom: 1.5rem; }
+        .footer-links li { margin-bottom: 0.75rem; }
+        .footer-links a { color: var(--text-muted); font-size: 0.9rem; transition: color 0.3s; }
+        .footer-links a:hover { color: var(--text-main); }
+        .social-icons { display: flex; gap: 1rem; }
+        .social-icons a { 
+            width: 40px; height: 40px; 
+            border: 1px solid var(--border-light); 
+            border-radius: var(--radius-lg); 
+            display: flex; align-items: center; justify-content: center; 
+            color: var(--text-muted); transition: all 0.3s;
+        }
+        .social-icons a:hover { color: var(--text-main); border-color: var(--text-main); }
+        .footer-bottom { border-top: 1px solid var(--border-light); padding-top: 2rem; text-align: center; color: var(--text-muted); font-size: 0.875rem; }
+
+        /* --- ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero { grid-template-columns: 1fr; text-align: center; padding-top: 8rem; }
+            .hero-content p { margin: 0 auto 2rem; }
+            .hero-buttons { justify-content: center; }
+            .process-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .process-grid::before { display: none; }
+            .pricing-card.popular { transform: none; }
+            .pricing-card.popular:hover { transform: translateY(-5px); }
+            .contact-grid, .footer-grid { grid-template-columns: 1fr; gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .nav-cta { display: none; }
+            .mobile-menu-btn { display: block; }
+            .form-grid { grid-template-columns: 1fr; }
+            .hero-buttons { flex-direction: column; }
+            .nav-links.mobile-active {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--bg-body);
+                padding: 2rem;
+                border-bottom: 1px solid var(--border-light);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGATION (Aligned exactly to image_69b89f.png) -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">AgencyName</a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#work">Work</a>
+                <a href="#process">Process</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <!-- Mobile only CTA -->
+                <a href="#contact" class="btn btn-primary" style="display: none; width: 100%; margin-top: 1rem;" id="mobileCTA">Get Your Website</a>
+            </div>
+
+            <!-- Theme Toggle and CTA inside Nav Actions -->
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                    <i data-feather="sun"></i>
+                </button>
+                <a href="#contact" class="btn btn-primary nav-cta">Get Your Website <i data-feather="arrow-right" style="width: 16px;"></i></a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero container reveal">
+        <div class="hero-content">
+            <h1>Your Business <span class="text-highlight">Deserves</span> a Better Website.</h1>
+            <p>We design and build modern, fast, mobile-friendly websites that help businesses build trust and grow online.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary">Get Your Website <i data-feather="arrow-right"></i></a>
+                <a href="#work" class="btn btn-outline">View Our Work</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <i data-feather="layout" style="width: 80px; height: 80px; color: var(--text-muted); opacity: 0.5;"></i>
+        </div>
+    </section>
+
+    <!-- TRUST SECTION -->
+    <section class="trust-section reveal">
+        <div class="container">
+            <p>Built for businesses that want to grow online.</p>
+            <div class="trust-categories">
+                <span>Restaurants</span> • 
+                <span>Startups</span> • 
+                <span>Coaches</span> • 
+                <span>Professionals</span> • 
+                <span>Local Businesses</span> • 
+                <span>Service Businesses</span>
+            </div>
+            <div class="badge">Demo Projects Below</div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section-padding container reveal">
+        <div class="text-center" style="margin-bottom: 4rem;">
+            <h2>Everything You Need to Build Your Online Presence</h2>
+            <p class="subtitle">From a simple landing page to a complete business website, we build solutions tailored to your needs.</p>
+        </div>
+        
+        <div class="grid-3">
+            <div class="card">
+                <i data-feather="monitor" class="service-icon" style="width: 32px; height: 32px;"></i>
+                <h3>Business Websites</h3>
+                <p>Professional websites designed to establish credibility and generate leads.</p>
+                <a href="#contact" class="learn-more">Learn More <i data-feather="arrow-right" style="width: 14px;"></i></a>
+            </div>
+            <div class="card">
+                <i data-feather="layout" class="service-icon" style="width: 32px; height: 32px;"></i>
+                <h3>Landing Pages</h3>
+                <p>High-converting landing pages for campaigns, products and services.</p>
+                <a href="#contact" class="learn-more">Learn More <i data-feather="arrow-right" style="width: 14px;"></i></a>
+            </div>
+            <div class="card">
+                <i data-feather="briefcase" class="service-icon" style="width: 32px; height: 32px;"></i>
+                <h3>Portfolio Websites</h3>
+                <p>Personal and professional websites that showcase your work and expertise.</p>
+                <a href="#contact" class="learn-more">Learn More <i data-feather="arrow-right" style="width: 14px;"></i></a>
+            </div>
+            <div class="card">
+                <i data-feather="shopping-cart" class="service-icon" style="width: 32px; height: 32px;"></i>
+                <h3>E-commerce Websites</h3>
+                <p>Online stores with product catalogs, payments and essential commerce features.</p>
+                <a href="#contact" class="learn-more">Learn More <i data-feather="arrow-right" style="width: 14px;"></i></a>
+            </div>
+            <div class="card">
+                <i data-feather="refresh-cw" class="service-icon" style="width: 32px; height: 32px;"></i>
+                <h3>Website Redesign</h3>
+                <p>Transform outdated websites into modern, responsive experiences.</p>
+                <a href="#contact" class="learn-more">Learn More <i data-feather="arrow-right" style="width: 14px;"></i></a>
+            </div>
+            <div class="card">
+                <i data-feather="tool" class="service-icon" style="width: 32px; height: 32px;"></i>
+                <h3>Website Maintenance</h3>
+                <p>Updates, improvements, security and ongoing technical support.</p>
+                <a href="#contact" class="learn-more">Learn More <i data-feather="arrow-right" style="width: 14px;"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO SECTION -->
+    <section id="work" class="section-padding container reveal">
+        <div class="portfolio-header">
+            <div>
+                <h2>Work We're Proud Of</h2>
+                <p class="subtitle">A selection of concepts and websites designed for different types of businesses.</p>
+            </div>
+            <div class="badge" style="margin-top: 0;">Concept Projects / Demo</div>
+        </div>
+
+        <div class="grid-3">
+            <div class="project-card">
+                <div class="project-img"></div>
+                <div class="project-meta">01 — RESTAURANT</div>
+                <h3 class="project-title">Spice Garden</h3>
+                <p class="project-desc">Modern restaurant website.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-img"></div>
+                <div class="project-meta">02 — COACHING</div>
+                <h3 class="project-title">Elevate Academy</h3>
+                <p class="project-desc">Professional coaching institute website.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-img"></div>
+                <div class="project-meta">03 — FITNESS</div>
+                <h3 class="project-title">FitZone</h3>
+                <p class="project-desc">Modern gym and fitness studio website.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-img"></div>
+                <div class="project-meta">04 — REAL ESTATE</div>
+                <h3 class="project-title">PrimeHomes</h3>
+                <p class="project-desc">Luxury real estate landing website.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-img"></div>
+                <div class="project-meta">05 — HEALTHCARE</div>
+                <h3 class="project-title">CarePlus Clinic</h3>
+                <p class="project-desc">Professional clinic website.</p>
+            </div>
+            <div class="project-card">
+                <div class="project-img"></div>
+                <div class="project-meta">06 — LOCAL BUSINESS</div>
+                <h3 class="project-title">Sharma Electronics</h3>
+                <p class="project-desc">Modern local business website.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US SECTION (Restored) -->
+    <section class="section-padding container reveal" style="background-color: var(--trust-bg); border-radius: var(--radius-lg); padding: 4rem; transition: background-color 0.4s ease;">
+        <h2 class="text-center" style="margin-bottom: 4rem;">Why Businesses Choose Us</h2>
+        <div class="grid-3">
+            <div style="display: flex; gap: 1rem;">
+                <i data-feather="layout" style="color: var(--accent-blue); flex-shrink: 0;"></i>
+                <div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Modern Design</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Beautiful interfaces designed around your brand.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <i data-feather="smartphone" style="color: var(--accent-blue); flex-shrink: 0;"></i>
+                <div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Mobile First</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Your website looks great on phones, tablets and desktops.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <i data-feather="zap" style="color: var(--accent-blue); flex-shrink: 0;"></i>
+                <div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Fast Performance</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Optimized websites with fast loading times.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <i data-feather="search" style="color: var(--accent-blue); flex-shrink: 0;"></i>
+                <div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">SEO Ready</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Built with search-engine-friendly structure and best practices.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <i data-feather="settings" style="color: var(--accent-blue); flex-shrink: 0;"></i>
+                <div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Easy to Maintain</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">Simple and scalable architecture.</p>
+                </div>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <i data-feather="target" style="color: var(--accent-blue); flex-shrink: 0;"></i>
+                <div>
+                    <h3 style="font-size: 1.1rem; margin-bottom: 0.5rem;">Business Focused</h3>
+                    <p style="color: var(--text-muted); font-size: 0.9rem;">We don't just build websites — we build websites designed around your goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROCESS SECTION -->
+    <section id="process" class="section-padding container reveal">
+        <h2 class="text-center" style="margin-bottom: 4rem;">From Idea to Live Website</h2>
+        <div class="process-grid">
+            <div class="process-step">
+                <div class="step-num">01</div>
+                <h3>Discover</h3>
+                <p>We understand your business, audience and requirements.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">02</div>
+                <h3>Design</h3>
+                <p>We create a modern design aligned with your brand.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">03</div>
+                <h3>Develop</h3>
+                <p>We turn the design into a fast, responsive website.</p>
+            </div>
+            <div class="process-step">
+                <div class="step-num">04</div>
+                <h3>Launch</h3>
+                <p>We deploy your website and make it ready for your customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING SECTION -->
+    <section id="pricing" class="section-padding container reveal">
+        <div class="text-center" style="margin-bottom: 4rem;">
+            <h2>Simple, Transparent Pricing</h2>
+            <p class="subtitle">Choose a starting package or talk to us about a custom solution.</p>
+        </div>
+        
+        <div class="pricing-grid">
+            <!-- Starter -->
+            <div class="card pricing-card">
+                <h3>STARTER</h3>
+                <div class="price">₹5,000<span>/start</span></div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">For individuals and small businesses.</p>
+                <ul>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> 3–5 pages</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Responsive design</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Contact form</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> WhatsApp integration</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Basic SEO</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Deployment</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Get Started →</a>
+            </div>
+
+            <!-- Business -->
+            <div class="card pricing-card popular">
+                <div class="popular-badge">Most Popular</div>
+                <h3>BUSINESS</h3>
+                <div class="price">₹10,000<span>/start</span></div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">For complete online presence.</p>
+                <ul>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> 5–8 pages</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Custom UI design</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Responsive development</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Contact form</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> WhatsApp integration</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Google Maps</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Basic SEO</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Deployment</li>
+                </ul>
+                <a href="#contact" class="btn btn-primary">Get Started →</a>
+            </div>
+
+            <!-- Premium -->
+            <div class="card pricing-card">
+                <h3>PREMIUM</h3>
+                <div class="price">₹20,000+<span>/start</span></div>
+                <p style="color: var(--text-muted); font-size: 0.9rem;">For advanced functionality.</p>
+                <ul>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Custom design</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Advanced functionality</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> CMS/Admin panel</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Database integration</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Booking/payment features</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Advanced SEO</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Deployment</li>
+                    <li><i data-feather="check-circle" style="width: 16px;"></i> Post-launch support</li>
+                </ul>
+                <a href="#contact" class="btn btn-outline">Discuss Project →</a>
+            </div>
+        </div>
+        <p class="text-center" style="margin-top: 2rem; color: var(--text-muted); font-size: 0.875rem;">Final pricing depends on project requirements and complexity.</p>
+    </section>
+
+    <!-- ABOUT SECTION (Restored) -->
+    <section id="about" class="section-padding reveal" style="background-color: var(--trust-bg); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light); transition: background-color 0.4s ease;">
+        <div class="container text-center" style="max-width: 800px;">
+            <h2 style="margin-bottom: 1.5rem;">We're Here to Make Your Business Look Great Online.</h2>
+            <p style="color: var(--text-muted); font-size: 1.125rem; margin-bottom: 2rem;">We are a small web development studio focused on helping businesses create a professional and effective online presence.</p>
+            <div style="display: inline-block; padding: 1rem 2rem; border: 1px solid var(--border-light); border-radius: var(--radius-lg); background: var(--bg-body); transition: background-color 0.4s ease;">
+                <span style="font-weight: 700; font-size: 1.1rem;">Design <span style="color: var(--accent-blue);">+</span> Technology <span style="color: var(--accent-blue);">+</span> Business Thinking</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section-padding container reveal">
+        <h2 class="text-center" style="margin-bottom: 3rem;">Frequently Asked Questions</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">How long does a website take? <i data-feather="chevron-down" class="faq-icon"></i></div>
+                <div class="faq-answer">Most standard websites can be completed within 5–14 days depending on requirements.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Do you provide domain and hosting? <i data-feather="chevron-down" class="faq-icon"></i></div>
+                <div class="faq-answer">Yes, we can help with domain, hosting and deployment.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can you redesign my existing website? <i data-feather="chevron-down" class="faq-icon"></i></div>
+                <div class="faq-answer">Yes. We can modernize existing websites and improve their mobile experience and performance.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Will my website work on mobile? <i data-feather="chevron-down" class="faq-icon"></i></div>
+                <div class="faq-answer">Yes. All websites are designed to be fully responsive.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Can I request custom features? <i data-feather="chevron-down" class="faq-icon"></i></div>
+                <div class="faq-answer">Yes. Custom functionality can be added based on project requirements.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Do you provide maintenance? <i data-feather="chevron-down" class="faq-icon"></i></div>
+                <div class="faq-answer">Yes. Ongoing maintenance and support packages are available.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA SECTION (Restored) -->
+    <section class="section-padding final-cta reveal">
+        <div class="container" style="max-width: 700px;">
+            <h2 style="font-size: clamp(2.5rem, 4vw, 3.5rem);">Ready to Build Your Website?</h2>
+            <p class="subtitle" style="color: var(--text-main);">Tell us about your business and let's create something your customers will love.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-bottom: 1rem; flex-wrap: wrap;">
+                <a href="#contact" class="btn btn-primary" style="padding: 1rem 2rem; font-size: 1.1rem;">Start Your Project <i data-feather="arrow-right"></i></a>
+                <a href="#" class="btn btn-outline" style="padding: 1rem 2rem; font-size: 1.1rem; border-color: #25D366; color: #25D366;"><i data-feather="message-circle"></i> Chat on WhatsApp</a>
+            </div>
+            <p style="font-size: 0.875rem; color: var(--text-muted);">Free initial consultation • No obligation</p>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION (Restored Full Version) -->
+    <section id="contact" class="section-padding container reveal" style="border-top: 1px solid var(--border-light);">
+        <div class="contact-grid">
+            <div>
+                <h2 style="font-size: 2.5rem;">Let's Talk About Your Project</h2>
+                <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem;">Fill out the form and we'll get back to you to discuss your requirements.</p>
+                
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <i data-feather="phone"></i>
+                        <span>+91 98765 43210 (WhatsApp Available)</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <i data-feather="mail"></i>
+                        <span>hello@agencyname.com</span>
+                    </div>
+                    <div class="contact-info-item">
+                        <i data-feather="map-pin"></i>
+                        <span>Available for remote work globally</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="contact-form">
+                <form onsubmit="event.preventDefault();">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Business Name</label>
+                            <input type="text" placeholder="Your Company">
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Phone / WhatsApp</label>
+                            <input type="tel" placeholder="+91 98765 43210">
+                        </div>
+                    </div>
+                    <div class="form-group full">
+                        <label>What do you need?</label>
+                        <select>
+                            <option value="">Select an option</option>
+                            <option value="new">New Website</option>
+                            <option value="redesign">Website Redesign</option>
+                            <option value="ecommerce">E-commerce Store</option>
+                            <option value="landing">Landing Page</option>
+                        </select>
+                    </div>
+                    <div class="form-group full">
+                        <label>Message</label>
+                        <textarea rows="4" placeholder="Tell us about your project..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Inquiry <i data-feather="send" style="width: 16px;"></i></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <div class="logo">AgencyName</div>
+                    <p class="footer-desc">Building better websites for better businesses.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#work">Work</a></li>
+                        <li><a href="#process">Process</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 style="color: var(--text-main); margin-bottom: 1.5rem;">Connect</h4>
+                    <div class="social-icons">
+                        <a href="#"><i data-feather="instagram"></i></a>
+                        <a href="#"><i data-feather="linkedin"></i></a>
+                        <a href="#"><i data-feather="github"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; 2026 AgencyName. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // 1. Theme Toggle Logic
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const htmlElement = document.documentElement;
+
+        // Check for saved theme in localStorage
+        const savedTheme = localStorage.getItem('agencyTheme');
+        if (savedTheme) {
+            htmlElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcon(savedTheme);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            const currentTheme = htmlElement.getAttribute('data-theme') || 'dark';
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            htmlElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('agencyTheme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            const iconName = theme === 'dark' ? 'sun' : 'moon';
+            themeToggleBtn.innerHTML = `<i data-feather="${iconName}"></i>`;
+            feather.replace();
+        }
+
+        // Initialize Icons
+        feather.replace();
+
+        // Navbar Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.padding = '0.5rem 0';
+                navbar.style.boxShadow = '0 4px 20px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.padding = '1rem 0';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const mobileCTA = document.getElementById('mobileCTA');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('mobile-active');
+            if(navLinks.classList.contains('mobile-active')) {
+                mobileCTA.style.display = 'flex';
+            } else {
+                mobileCTA.style.display = 'none';
+            }
+        });
+
+        // Close mobile menu on click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('mobile-active');
+                mobileCTA.style.display = 'none';
+            });
+        });
+
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            question.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                faqItems.forEach(faq => faq.classList.remove('active'));
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Scroll Reveal Animation (Intersection Observer)
+        const reveals = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.1,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        
+        const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) return;
+                entry.target.classList.add('active');
+                observer.unobserve(entry.target);
+            });
+        }, revealOptions);
+
+        reveals.forEach(reveal => {
+            revealOnScroll.observe(reveal);
+        });
+    </script>
+</body>
+</html>
